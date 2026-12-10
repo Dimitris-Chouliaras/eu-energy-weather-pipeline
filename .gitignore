@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local config
+.env
+
+# dbt build artifacts
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Local AI notes
+PROJECT_CONTEXT.md
+
+# Local AI notes & scratch scripts
+PROJECT_CONTEXT.md
+testing/
+
+# OS files
+Thumbs.db
+.DS_Store
