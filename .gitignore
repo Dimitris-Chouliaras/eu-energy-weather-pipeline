@@ -20,6 +20,9 @@ PROJECT_CONTEXT.md
 PROJECT_CONTEXT.md
 testing/
 
+# Raw local data
+data/
+
 # OS files
 Thumbs.db
 .DS_Store
