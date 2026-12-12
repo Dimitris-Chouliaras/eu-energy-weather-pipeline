@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS bronze.weather_hourly (
     temperature_2m DOUBLE PRECISION,
     wind_speed_100m DOUBLE PRECISION,
     shortwave_radiation DOUBLE PRECISION,
+    cloud_cover DOUBLE PRECISION,
     source TEXT NOT NULL,
     ingested_at TIMESTAMPTZ DEFAULT NOW(),
     PRIMARY KEY (country, timestamp_utc)

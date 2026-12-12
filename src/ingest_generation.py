@@ -8,9 +8,9 @@ def fetch_and_save_raw(country, start_date, end_date):
     # 1. Κλήση στο API με τις μεταβλητές country, start_date, end_date
     url = "https://api.energy-charts.info/public_power"
     params = {
-    "country": country.lower(),
-    "start": start_date,
-    "end": end_date,
+        "country": country.lower(),
+        "start": start_date,
+        "end": end_date,
     }
     response = requests.get(url, params=params, timeout=20)
     response.raise_for_status()
