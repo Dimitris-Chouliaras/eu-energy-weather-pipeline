@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from db import get_connection
 
 def fetch_and_save_raw(country, start_date, end_date):
-    # 1. Κλήση στο API (ίδια με το preview_data.py, αλλά με τις μεταβλητές country, start_date, end_date)
+    # 1. Κλήση στο API με τις μεταβλητές country, start_date, end_date
     url = "https://api.energy-charts.info/price"
     params = {
         "bzn": country,
