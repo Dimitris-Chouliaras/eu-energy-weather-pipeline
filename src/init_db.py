@@ -1,4 +1,5 @@
-from db import get_connection
+# Η δημιουργία του schema και των 3 πινάκων - Η σύνδεση με τη βάση - Αυτό το αρχείο περιέχει τη λειτουργία για τη σύνδεση με τη βάση δεδομένων PostgreSQL χρησιμοποιώντας το psycopg και τις μεταβλητές περιβάλλοντος από το αρχείο .env.
+from db import get_connection # O «μεταφραστής» Python ↔ PostgreSQL - Εισάγουμε τη λειτουργία get_connection από το αρχείο db.py για να συνδεθούμε με τη βάση PostgreSQL
 
 # SQL εντολές για τη δημιουργία του bronze schema και των 3 πινάκων
 INIT_SQL = """
@@ -40,7 +41,8 @@ CREATE TABLE IF NOT EXISTS bronze.weather_hourly (
 );
 """
 
-def init_db():
+# Αυτή η συνάρτηση δημιουργεί το bronze schema και τους πίνακες αν δεν υπάρχουν ήδη.
+def init_db(): 
     """Δημιουργεί το bronze schema και τους πίνακες αν δεν υπάρχουν ήδη."""
     with get_connection() as conn:
         with conn.cursor() as cur:

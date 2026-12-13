@@ -4,6 +4,7 @@ import requests
 from datetime import datetime, timezone
 from db import get_connection
 
+# Στάδιο 1: Εδώ χτυπάμε το API και αποθηκεύουμε αυτούσια την απάντηση στον δίσκο πριν κάνουμε οτιδήποτε άλλο
 def fetch_and_save_raw(country, start_date, end_date):
     # 1. Κλήση στο API με τις μεταβλητές country, start_date, end_date
     url = "https://api.energy-charts.info/public_power"
@@ -30,6 +31,7 @@ def fetch_and_save_raw(country, start_date, end_date):
     return file_path
 
 
+# Στάδιο 2: Εδώ διαβάζουμε το JSON που κατεβάσαμε και το μετατρέπουμε σε λίστα από tuples για να το φορτώσουμε στη βάση
 def parse_raw_generation(file_path, country):
     # 1. Άνοιγμα και διάβασμα του τοπικού JSON αρχείου
     with open(file_path, "r", encoding="utf-8") as f:
@@ -52,6 +54,7 @@ def parse_raw_generation(file_path, country):
     return rows
 
 
+# Στάδιο 3 — UPSERT_SQL & load_to_bronze(rows) (Idempotent Load) - Εδώ παίρνουμε τη λίστα rows και τη φορτώνουμε με ασφάλεια στην PostgreSQL:
 UPSERT_SQL = """
 INSERT INTO bronze.energy_generation (country, timestamp_utc, production_type, value_mw, source)
 VALUES (%s, %s, %s, %s, %s)
@@ -65,11 +68,11 @@ DO UPDATE SET
 def load_to_bronze(rows):
     with get_connection() as conn:
         with conn.cursor() as cur:
-            cur.executemany(UPSERT_SQL, rows)
-        conn.commit()
+            cur.executemany(UPSERT_SQL, rows) # Εκτελεί την εντολή UPSERT_SQL για κάθε tuple στη λίστα rows. Το psycopg βάζει τις τιμές με ασφάλεια στα %s placeholders
+        conn.commit() # Κλειδώνει οριστικά τις εγγραφές στη βάση
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": # Προσωρινές τιμές για δοκιμή του script
     country = "GR"
     start_date = "2026-12-01"
     end_date = "2026-12-07"

@@ -1,6 +1,7 @@
+# Η σύνδεση με τη βάση - Αυτό το αρχείο περιέχει τη λειτουργία για τη σύνδεση με τη βάση δεδομένων PostgreSQL χρησιμοποιώντας το psycopg και τις μεταβλητές περιβάλλοντος από το αρχείο .env.
 import os
-import psycopg
-from dotenv import load_dotenv
+import psycopg # O «μεταφραστής» Python ↔ PostgreSQL - Εισάγουμε τη βιβλιοθήκη psycopg για να συνδεθούμε με τη βάση PostgreSQL
+from dotenv import load_dotenv # Εισάγουμε τη βιβλιοθήκη dotenv για να φορτώσουμε τις μεταβλητές περιβάλλοντος από το αρχείο .env
 
 # Φορτώνουμε τις μεταβλητές από το αρχείο .env
 load_dotenv()

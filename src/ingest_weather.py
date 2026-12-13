@@ -34,13 +34,14 @@ def fetch_and_save_raw(country, latitude, longitude, start_date, end_date):
     return file_path
 
 
+# Στάδιο 2: Εδώ διαβάζουμε το JSON που κατεβάσαμε και το μετατρέπουμε σε λίστα από tuples για να το φορτώσουμε στη βάση
 def parse_raw_weather(file_path, country):
     # 1. Άνοιγμα και διάβασμα του τοπικού JSON αρχείου
     with open(file_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     # 2. Μπαίνουμε στο "hourly" και τραβάμε τις 4 παράλληλες λίστες
-    hourly = data["hourly"]
+    hourly = data["hourly"] # Μπαίνουμε ένα επίπεδο πιο μέσα (hourly = data["hourly"])
     timestamps = hourly["time"]
     temps = hourly["temperature_2m"]
     winds = hourly["wind_speed_100m"]
@@ -56,10 +57,9 @@ def parse_raw_weather(file_path, country):
     return rows
 
 
+# Στάδιο 3 — UPSERT_SQL & load_to_bronze(rows) (Idempotent Load) - Εδώ παίρνουμε τη λίστα rows και τη φορτώνουμε με ασφάλεια στην PostgreSQL:
 UPSERT_SQL = """
-INSERT INTO bronze.weather_hourly (
-    country, timestamp_utc, temperature_2m, wind_speed_100m, shortwave_radiation, cloud_cover, source
-)
+INSERT INTO bronze.weather_hourly (country, timestamp_utc, temperature_2m, wind_speed_100m, shortwave_radiation, cloud_cover, source)
 VALUES (%s, %s, %s, %s, %s, %s, %s)
 ON CONFLICT (country, timestamp_utc)
 DO UPDATE SET
@@ -74,10 +74,10 @@ DO UPDATE SET
 def load_to_bronze(rows):
     with get_connection() as conn:
         with conn.cursor() as cur:
-            cur.executemany(UPSERT_SQL, rows)
-        conn.commit()
+            cur.executemany(UPSERT_SQL, rows) # Εκτελεί την εντολή UPSERT_SQL για κάθε tuple στη λίστα rows. Το psycopg βάζει τις τιμές με ασφάλεια στα %s placeholders
+        conn.commit() # Κλειδώνει οριστικά τις εγγραφές στη βάση
 
-if __name__ == "__main__":
+if __name__ == "__main__": # Προσωρινές τιμές για δοκιμή του script
     country = "GR"
     latitude = 37.9838
     longitude = 23.7275
@@ -88,4 +88,4 @@ if __name__ == "__main__":
     rows = parse_raw_weather(file_path, country)
     load_to_bronze(rows)
 
-    print(f"Ολοκληρώθηκε! Φορτώθηκαν {len(rows)} γραμμές στο bronze.weather.hourly.")
+    print(f"Ολοκληρώθηκε! Φορτώθηκαν {len(rows)} γραμμές στο bronze.weather_hourly.")
