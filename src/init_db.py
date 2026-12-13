@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS bronze.energy_generation (
 -- Δημιουργία του πίνακα για τις ωριαίες καιρικές προβλέψεις
 CREATE TABLE IF NOT EXISTS bronze.weather_hourly (
     country TEXT NOT NULL,
+    location TEXT NOT NULL,
     timestamp_utc TIMESTAMPTZ NOT NULL,
     temperature_2m DOUBLE PRECISION,
     wind_speed_100m DOUBLE PRECISION,
@@ -37,7 +38,7 @@ CREATE TABLE IF NOT EXISTS bronze.weather_hourly (
     cloud_cover DOUBLE PRECISION,
     source TEXT NOT NULL,
     ingested_at TIMESTAMPTZ DEFAULT NOW(),
-    PRIMARY KEY (country, timestamp_utc)
+    PRIMARY KEY (country, location, timestamp_utc)
 );
 """
 

@@ -1,14 +1,15 @@
 import json # Γράφουμε (json.dump), διαβάζουμε (json.load) αρχεία JSON.
+import time # Για να βάλουμε παύσεις (sleep) ανάμεσα στις κλήσεις API ώστε να μην μας κόψει το API για υπερβολικό αριθμό αιτημάτων
 from pathlib import Path # Σύγχρονος τρόπος της Python για να φτιάχνουμε φακέλους και διαδρομές αρχείων χωρίς να μπλέκουμε με / και \ των Windows
 import requests # Για να κάνουμε κλήσεις HTTP (GET, POST, PUT, DELETE) σε APIs
 from datetime import datetime, timezone # Για να μετατρέπουμε timestamps σε datetime αντικείμενα και να τα κάνουμε timezone-aware (UTC)
 from db import get_connection # O «μεταφραστής» Python ↔ PostgreSQL - Εισάγουμε τη λειτουργία get_connection από το αρχείο db.py για να συνδεθούμε με τη βάση PostgreSQL
 
 # Στάδιο 1: Εδώ χτυπάμε το API και αποθηκεύουμε αυτούσια την απάντηση στον δίσκο πριν κάνουμε οτιδήποτε άλλο
-def fetch_and_save_raw(country, start_date, end_date):
+def fetch_and_save_raw(country, bzn, start_date, end_date):
     url = "https://api.energy-charts.info/price" # 1. Κλήση στο API με τις μεταβλητές country, start_date, end_date
     params = {
-        "bzn": country,
+        "bzn": bzn,
         "start": start_date,
         "end": end_date,
     }
@@ -48,7 +49,7 @@ def parse_raw_prices(file_path, country):
 # Στάδιο 3 — UPSERT_SQL & load_to_bronze(rows) (Idempotent Load) - Εδώ παίρνουμε τη λίστα rows και τη φορτώνουμε με ασφάλεια στην PostgreSQL:
 UPSERT_SQL = """
 INSERT INTO bronze.energy_prices (country, timestamp_utc, price_eur_mwh, source) 
-VALUES (%s, %s, %s, %s) -- Τα 4 %s είναι «θέσεις» (placeholders) που αντιστοιχούν ένα-προς-ένα στα 4 στοιχεία κάθε tuple. Το psycopg βάζει εκεί τις τιμές με ασφάλεια
+VALUES (%s, %s, %s, %s)  -- Τα 4 placeholders αντιστοιχούν ένα-προς-ένα στα 4 στοιχεία κάθε tuple. Το psycopg βάζει εκεί τις τιμές με ασφάλεια
 ON CONFLICT (country, timestamp_utc) -- Αν υπάρχει ήδη γραμμή με το ίδιο country και timestamp_utc (ίδιο Primary Key), τότε κάνει UPDATE αντί για INSERT
 DO UPDATE SET
     price_eur_mwh = EXCLUDED.price_eur_mwh, -- ενημερώνει την τιμή (price_eur_mwh)
@@ -65,12 +66,20 @@ def load_to_bronze(rows):
 
 
 if __name__ == "__main__": # Προσωρινές τιμές για δοκιμή του script
-    country = "GR"
     start_date = "2026-12-01"
     end_date = "2026-12-07"
-    # file_path → parse_raw_prices → rows → load_to_bronze
-    file_path = fetch_and_save_raw(country, start_date, end_date)
-    rows = parse_raw_prices(file_path, country)
-    load_to_bronze(rows)
 
-    print(f"Ολοκληρώθηκε! Φορτώθηκαν {len(rows)} γραμμές στο bronze.energy_prices.")
+    # (ενιαίος κωδικός χώρας στη βάση, bidding zone στο API)
+    zones = [
+        ("GR", "GR"),
+        ("DE", "DE-LU"),
+        ("FR", "FR"),
+    ]
+
+    # file_path → parse_raw_prices → rows → load_to_bronze
+for country, bzn in zones:
+        file_path = fetch_and_save_raw(country, bzn, start_date, end_date)
+        rows = parse_raw_prices(file_path, country)
+        load_to_bronze(rows)
+        print(f"[{country} ({bzn})] Φορτώθηκαν {len(rows)} γραμμές στο bronze.energy_prices.")
+        time.sleep(1.5)  # Παύση για το rate limit του Energy-Charts

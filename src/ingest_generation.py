@@ -1,7 +1,8 @@
 import json
 from pathlib import Path
 import requests
-from datetime import datetime, timezone
+from datetime import datetime, time, timezone
+import time
 from db import get_connection
 
 # Στάδιο 1: Εδώ χτυπάμε το API και αποθηκεύουμε αυτούσια την απάντηση στον δίσκο πριν κάνουμε οτιδήποτε άλλο
@@ -73,12 +74,13 @@ def load_to_bronze(rows):
 
 
 if __name__ == "__main__": # Προσωρινές τιμές για δοκιμή του script
-    country = "GR"
     start_date = "2026-12-01"
     end_date = "2026-12-07"
+    countries = ["GR", "DE", "FR"]
 
-    file_path = fetch_and_save_raw(country, start_date, end_date)
-    rows = parse_raw_generation(file_path, country)
-    load_to_bronze(rows)
-
-    print(f"Ολοκληρώθηκε! Φορτώθηκαν {len(rows)} γραμμές στο bronze.energy_generation.")
+    for country in countries:
+        file_path = fetch_and_save_raw(country, start_date, end_date)
+        rows = parse_raw_generation(file_path, country)
+        load_to_bronze(rows)
+        print(f"[{country}] Φορτώθηκαν {len(rows)} γραμμές στο bronze.energy_generation.")
+        time.sleep(1.5)  # Παύση για το rate limit του Energy-Charts
