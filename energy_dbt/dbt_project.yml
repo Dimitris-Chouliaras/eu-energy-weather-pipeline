@@ -1,0 +1,41 @@
+name: 'energy_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'energy_dbt'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Όλα τα CSV seeds (όπως το weather_locations.csv) θα μπαίνουν καθαρά στο schema silver
+seeds:
+  energy_dbt:
+    +schema: silver
+
+# Κεντρικές ρυθμίσεις ανά φάκελο μοντέλων (για να μην τις γράφουμε ξανά σε κάθε .sql)
+models:
+  energy_dbt:
+    staging:
+      +schema: silver
+      +materialized: view
+    intermediate:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+
+
+
+
+
+
+# Κανόνες για το πού (σε ποιο schema) και πώς (view/table) θα φτιάχνονται οι πίνακες δλδ «Τι να κάνω με τα SQL αρχεία» --- src/init_db.py (οι κανόνες δομής)

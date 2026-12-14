@@ -23,3 +23,11 @@ data/
 # OS files
 Thumbs.db
 .DS_Store
+
+# dbt artifacts & packages
+energy_dbt/target/
+energy_dbt/dbt_packages/
+energy_dbt/logs/
+
+# Useless
+energy_dbt/.user.yml

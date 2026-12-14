@@ -1,3 +1,4 @@
 requests # HTTP library for Python for making API calls
 psycopg[binary] # PostgreSQL database adapter for Python 
 python-dotenv # Library for loading environment variables from a .env file
+dbt-postgres # dbt adapter for PostgreSQL

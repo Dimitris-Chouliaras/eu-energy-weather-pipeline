@@ -1,0 +1,31 @@
+energy_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST') }}"
+      port: "{{ env_var('POSTGRES_PORT') | as_number }}"
+      user: "{{ env_var('POSTGRES_USER') }}"
+      pass: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: "{{ env_var('POSTGRES_DB') }}"
+      schema: public
+      threads: 4
+
+    # Αργότερα (στη Φάση 4 για το Cloud) θα ενεργοποιήσουμε εδώ το prod για Neon:
+    # prod:
+    #   type: postgres
+    #   host: "{{ env_var('NEON_HOST') }}"
+    #   port: 5432
+    #   user: "{{ env_var('NEON_USER') }}"
+    #   pass: "{{ env_var('NEON_PASSWORD') }}"
+    #   dbname: "{{ env_var('NEON_DB') }}"
+    #   schema: public
+    #   sslmode: require
+    #   threads: 4
+
+
+
+
+
+
+# Η σύνδεση με τη βάση (host, port, user, password) δλδ το προφίλ --- src/db.py
