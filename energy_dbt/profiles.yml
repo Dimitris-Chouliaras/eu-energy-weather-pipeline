@@ -28,4 +28,4 @@ energy_dbt:
 
 
 
-# Η σύνδεση με τη βάση (host, port, user, password) δλδ το προφίλ --- src/db.py
+# Η σύνδεση με τη βάση (host, port, user, password) δλδ το προφίλ --- Η σύνδεση του dbt με την PostgreSQL (το db.py του dbt).
