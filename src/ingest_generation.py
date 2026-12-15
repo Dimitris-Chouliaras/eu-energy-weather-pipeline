@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import requests
-from datetime import datetime, time, timezone
+from datetime import datetime, timezone
 import time
 from db import get_connection
 
@@ -73,14 +73,18 @@ def load_to_bronze(rows):
         conn.commit() # Κλειδώνει οριστικά τις εγγραφές στη βάση
 
 
-if __name__ == "__main__": # Προσωρινές τιμές για δοκιμή του script
-    start_date = "2026-12-01"
-    end_date = "2026-12-07"
-    countries = ["GR", "DE", "FR"]
+COUNTRIES = ["GR", "DE", "FR"]
 
-    for country in countries:
+
+def run(start_date: str, end_date: str):
+    """Κατεβάζει, επεξεργάζεται και φορτώνει παραγωγή ενέργειας για όλες τις χώρες."""
+    for country in COUNTRIES:
         file_path = fetch_and_save_raw(country, start_date, end_date)
         rows = parse_raw_generation(file_path, country)
         load_to_bronze(rows)
-        print(f"[{country}] Φορτώθηκαν {len(rows)} γραμμές στο bronze.energy_generation.")
+        print(f"[GENERATION | {country}] Φορτώθηκαν {len(rows)} γραμμές ({start_date} -> {end_date}).")
         time.sleep(1.5)  # Παύση για το rate limit του Energy-Charts
+
+
+if __name__ == "__main__":
+    run("2026-12-01", "2026-12-07")

@@ -12,16 +12,16 @@ energy_dbt:
       threads: 4
 
     # Phase 4 (Cloud): Neon Postgres production target
-    # prod:
-    #   type: postgres
-    #   host: "{{ env_var('NEON_HOST') }}"
-    #   port: 5432
-    #   user: "{{ env_var('NEON_USER') }}"
-    #   pass: "{{ env_var('NEON_PASSWORD') }}"
-    #   dbname: "{{ env_var('NEON_DB') }}"
-    #   schema: public
-    #   sslmode: require
-    #   threads: 4
+    prod:
+      type: postgres
+      host: "{{ env_var('NEON_HOST', '') }}"
+      port: 5432
+      user: "{{ env_var('NEON_USER', '') }}"
+      pass: "{{ env_var('NEON_PASSWORD', '') }}"
+      dbname: "{{ env_var('NEON_DB', '') }}"
+      schema: public
+      sslmode: require
+      threads: 4
 
 
 

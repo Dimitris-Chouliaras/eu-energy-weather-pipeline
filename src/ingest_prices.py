@@ -65,21 +65,23 @@ def load_to_bronze(rows):
         conn.commit() # Κλειδώνει οριστικά τις 672 εγγραφές στη βάση
 
 
-if __name__ == "__main__": # Προσωρινές τιμές για δοκιμή του script
-    start_date = "2026-12-01"
-    end_date = "2026-12-07"
+# (ενιαίος κωδικός χώρας στη βάση, bidding zone στο API)
+ZONES = [
+    ("GR", "GR"),
+    ("DE", "DE-LU"),
+    ("FR", "FR"),
+]
 
-    # (ενιαίος κωδικός χώρας στη βάση, bidding zone στο API)
-    zones = [
-        ("GR", "GR"),
-        ("DE", "DE-LU"),
-        ("FR", "FR"),
-    ]
 
-    # file_path → parse_raw_prices → rows → load_to_bronze
-for country, bzn in zones:
+def run(start_date: str, end_date: str):
+    """Κατεβάζει, επεξεργάζεται και φορτώνει τιμές ρεύματος για όλες τις χώρες."""
+    for country, bzn in ZONES:
         file_path = fetch_and_save_raw(country, bzn, start_date, end_date)
         rows = parse_raw_prices(file_path, country)
         load_to_bronze(rows)
-        print(f"[{country} ({bzn})] Φορτώθηκαν {len(rows)} γραμμές στο bronze.energy_prices.")
+        print(f"[PRICES | {country} ({bzn})] Φορτώθηκαν {len(rows)} γραμμές ({start_date} -> {end_date}).")
         time.sleep(1.5)  # Παύση για το rate limit του Energy-Charts
+
+
+if __name__ == "__main__":
+    run("2026-12-01", "2026-12-07")

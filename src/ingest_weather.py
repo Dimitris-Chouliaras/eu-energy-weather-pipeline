@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import requests
-from datetime import datetime, time, timezone
+from datetime import datetime, timezone
 from db import get_connection
 import time
 
@@ -79,29 +79,32 @@ def load_to_bronze(rows):
         conn.commit() # Κλειδώνει οριστικά τις εγγραφές στη βάση
 
 
-if __name__ == "__main__": # Προσωρινές τιμές για δοκιμή του script
-    start_date = "2026-12-01"
-    end_date = "2026-12-07"
+# (χώρα, σημείο, latitude, longitude)
+LOCATIONS = [
+    # Ελλάδα: ζήτηση (Αθήνα), ήλιος (Κοζάνη), άνεμος (Κάρυστος)
+    ("GR", "Athens", 37.9838, 23.7275),
+    ("GR", "Kozani", 40.3006, 21.7889),
+    ("GR", "Karystos", 38.0156, 24.4203),
+    # Γερμανία: ζήτηση (Φρανκφούρτη), άνεμος Βορρά (Αμβούργο), ήλιος Νότου (Μόναχο)
+    ("DE", "Frankfurt", 50.1109, 8.6821),
+    ("DE", "Hamburg", 53.5511, 9.9937),
+    ("DE", "Munich", 48.1351, 11.5820),
+    # Γαλλία: ζήτηση/θέρμανση (Παρίσι), κέντρο (Λυών), ήλιος & άνεμος Νότου (Μασσαλία)
+    ("FR", "Paris", 48.8566, 2.3522),
+    ("FR", "Lyon", 45.7640, 4.8357),
+    ("FR", "Marseille", 43.2965, 5.3698),
+]
 
-    # (χώρα, σημείο, latitude, longitude)
-    locations = [
-        # Ελλάδα: ζήτηση (Αθήνα), ήλιος (Κοζάνη), άνεμος (Κάρυστος)
-        ("GR", "Athens", 37.9838, 23.7275),
-        ("GR", "Kozani", 40.3006, 21.7889),
-        ("GR", "Karystos", 38.0156, 24.4203),
-        # Γερμανία: ζήτηση (Φρανκφούρτη), άνεμος Βορρά (Αμβούργο), ήλιος Νότου (Μόναχο)
-        ("DE", "Frankfurt", 50.1109, 8.6821),
-        ("DE", "Hamburg", 53.5511, 9.9937),
-        ("DE", "Munich", 48.1351, 11.5820),
-        # Γαλλία: ζήτηση/θέρμανση (Παρίσι), κέντρο (Λυών), ήλιος & άνεμος Νότου (Μασσαλία)
-        ("FR", "Paris", 48.8566, 2.3522),
-        ("FR", "Lyon", 45.7640, 4.8357),
-        ("FR", "Marseille", 43.2965, 5.3698),
-    ]
 
-    for country, location, lat, lon in locations:
+def run(start_date: str, end_date: str):
+    """Κατεβάζει, επεξεργάζεται και φορτώνει ωριαίο καιρό για και τις 9 πόλεις."""
+    for country, location, lat, lon in LOCATIONS:
         file_path = fetch_and_save_raw(country, location, lat, lon, start_date, end_date)
         rows = parse_raw_weather(file_path, country, location)
         load_to_bronze(rows)
-        print(f"[{country} - {location}] Φορτώθηκαν {len(rows)} γραμμές στο bronze.weather_hourly.")
-        time.sleep(1)
+        print(f"[WEATHER | {country} - {location}] Φορτώθηκαν {len(rows)} γραμμές ({start_date} -> {end_date}).")
+        time.sleep(1.0)
+
+
+if __name__ == "__main__":
+    run("2026-12-01", "2026-12-07")

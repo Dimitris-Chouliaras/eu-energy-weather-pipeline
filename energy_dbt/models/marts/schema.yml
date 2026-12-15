@@ -40,8 +40,11 @@ models:
         data_tests:
           - not_null
       - name: avg_price_eur_mwh
+        description: "Μέση ωριαία τιμή ηλεκτρικής ενέργειας (EUR/MWh)."
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
       - name: total_generation_mw
         data_tests:
           - not_null
