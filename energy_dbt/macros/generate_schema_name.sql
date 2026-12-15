@@ -7,4 +7,4 @@
     {%- endif -%}
 {%- endmacro %}
 
--- (Μικρό bug-fix) Διορθώνει μια χαζή προεπιλογή του dbt στα ονόματα των schemas
+-- Small bug-fix - dbt default naming schemas

@@ -15,12 +15,12 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-# Όλα τα CSV seeds (όπως το weather_locations.csv) θα μπαίνουν καθαρά στο schema silver
+# Static reference CSVs (e.g. weather_locations.csv) land in the silver schema
 seeds:
   energy_dbt:
     +schema: silver
 
-# Κεντρικές ρυθμίσεις ανά φάκελο μοντέλων (για να μην τις γράφουμε ξανά σε κάθε .sql)
+# Default schema and materialization per model layer
 models:
   energy_dbt:
     staging:
@@ -38,5 +38,5 @@ models:
 
 
 
-# Κανόνες για το πού (σε ποιο schema) και πώς (view/table) θα φτιάχνονται οι πίνακες δλδ «Τι να κάνω με τα SQL αρχεία» --- src/init_db.py (οι κανόνες δομής)
-# Ορίζει κεντρικά ποιος φάκελος πάει στο silver (view) και ποιος στο gold (table).
+# Kanones gia to pou (se poio schema ) kai pws (view/table) tha ftiaxnontai oi pinakes dld "Ti na kanw me ta SQL arxeia --- src/init_db.py (oi kanones domhs)
+# Orizei kentrika poios fakelos paei sto silver (view) kai poios sto gold (table)

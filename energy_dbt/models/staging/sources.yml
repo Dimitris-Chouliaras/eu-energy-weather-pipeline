@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    description: "Raw data ingested from Energy-Charts and Open-Meteo APIs via Python."
+    config:
+      loaded_at_field: ingested_at
+      freshness:
+        warn_after: {count: 48, period: hour}
+        error_after: {count: 168, period: hour}
+    tables:
+      - name: energy_prices
+        description: "Raw 15-minute day-ahead wholesale electricity prices (EUR/MWh)."
+      - name: energy_generation
+        description: "Raw electricity generation per production type in MW (15m for DE/FR, 1h for GR)."
+      - name: weather_hourly
+        description: "Raw hourly meteorological observations across 9 strategic European cities."

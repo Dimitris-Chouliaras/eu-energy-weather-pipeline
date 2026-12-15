@@ -11,7 +11,7 @@ energy_dbt:
       schema: public
       threads: 4
 
-    # Αργότερα (στη Φάση 4 για το Cloud) θα ενεργοποιήσουμε εδώ το prod για Neon:
+    # Phase 4 (Cloud): Neon Postgres production target
     # prod:
     #   type: postgres
     #   host: "{{ env_var('NEON_HOST') }}"
@@ -28,4 +28,4 @@ energy_dbt:
 
 
 
-# Η σύνδεση με τη βάση (host, port, user, password) δλδ το προφίλ --- Η σύνδεση του dbt με την PostgreSQL (το db.py του dbt).
+# H syndesh me thn bash (host, port, user, password) dld to profile --- H syndesh tou dbt me thn PostgreSQL (to db.py tou dbt).

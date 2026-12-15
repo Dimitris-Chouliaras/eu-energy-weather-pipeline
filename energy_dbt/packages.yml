@@ -3,4 +3,4 @@ packages:
     version: [">=1.3.0", "<2.0.0"]
 
 
-    # Λίστα εξωτερικών βιβλιοθηκών ----- Το requirements.txt του dbt
+    # Lista ekswterikwn bibliothikwn ----- To requirements.txt tou dbt
