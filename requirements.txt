@@ -1,4 +1,7 @@
 requests # HTTP library for Python for making API calls
 psycopg[binary] # PostgreSQL database adapter for Python 
 python-dotenv # Library for loading environment variables from a .env file
-dbt-postgres # dbt adapter for PostgreSQL
+dbt-postgres # dbt adapter for PostgreSQL\
+streamlit # Web application framework for creating interactive dashboards and visualizations
+pandas # Data manipulation and analysis library
+plotly # Interactive graphing library for creating visualizations
