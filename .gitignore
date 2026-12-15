@@ -31,3 +31,5 @@ energy_dbt/logs/
 
 # Useless
 energy_dbt/.user.yml
+
+logs/
