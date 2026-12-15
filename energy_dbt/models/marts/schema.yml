@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: dim_locations
+    description: "Gold dimension table for the 9 strategic European weather monitoring hubs."
+    columns:
+      - name: location_key
+        description: "Surrogate primary key derived from (country, location)."
+        data_tests:
+          - unique
+          - not_null
+      - name: country
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GR', 'DE', 'FR']
+      - name: location_role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['demand_hub', 'solar_hub', 'wind_hub']
+
+  - name: fct_energy_weather_hourly
+    description: "Gold hourly fact table combining electricity prices, generation mix, and pivoted weather per country."
+    columns:
+      - name: energy_weather_key
+        description: "Surrogate primary key derived from (country, hour_utc)."
+        data_tests:
+          - unique
+          - not_null
+      - name: country
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GR', 'DE', 'FR']
+      - name: hour_utc
+        data_tests:
+          - not_null
+      - name: avg_price_eur_mwh
+        data_tests:
+          - not_null
+      - name: total_generation_mw
+        data_tests:
+          - not_null
+
+  - name: fct_weather_by_city
+    description: "Gold hourly weather fact table per city, linked to dim_locations."
+    columns:
+      - name: weather_city_hour_key
+        description: "Surrogate primary key derived from (country, location, hour_utc)."
+        data_tests:
+          - unique
+          - not_null
+      - name: location_key
+        description: "Foreign key referencing gold.dim_locations."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_key
+      - name: country
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GR', 'DE', 'FR']
+      - name: hour_utc
+        data_tests:
+          - not_null
+      - name: temp_c
+        data_tests:
+          - not_null
