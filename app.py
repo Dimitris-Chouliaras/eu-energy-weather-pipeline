@@ -132,6 +132,10 @@ min_date = df["hour_utc"].min().date()
 max_date = df["hour_utc"].max().date()
 date_range = st.sidebar.date_input(t["date_range"], value=(min_date, max_date), min_value=min_date, max_value=max_date)
 
+
+st.caption(t["data_status"].format(start=min_date, end=max_date)) # Useful hint about data coverage and update frequency
+
+
 res_idx = st.sidebar.radio(t["resolution"], [0, 1], format_func=lambda i: t["res_options"][i], horizontal=True)
 is_daily = (res_idx == 0)
 

@@ -45,6 +45,8 @@ TEXT = {
         "lbl_solar_mw": "Solar Generation (MW)",
         "lbl_role": "Hub Role",
         "lbl_temp": "Avg Temp (°C)",
+        "data_status": "🕒 **Data Coverage:** `{start}` → `{end}` (UTC) · Updated daily via GitHub Actions *(5-day Open-Meteo archive lag)*",
+
     },
     "EL": {
         "title": "⚡ Ανάλυση Ενέργειας & Καιρού ΕΕ",
@@ -90,6 +92,7 @@ TEXT = {
         "lbl_solar_mw": "Ηλιακή Παραγωγή (MW)",
         "lbl_role": "Ρόλος Hub",
         "lbl_temp": "Μέση Θερμ. (°C)",
+        "data_status": "🕒 **Εύρος Δεδομένων:** `{start}` → `{end}` (UTC) · Αυτόματη ενημέρωση κάθε μέρα μέσω GitHub Actions *(5 μέρες lag του Open-Meteo)*",
     },
     "DE": {
         "title": "⚡ EU Energie- & Wetteranalyse",
@@ -135,6 +138,7 @@ TEXT = {
         "lbl_solar_mw": "Solarstrom (MW)",
         "lbl_role": "Hub-Rolle",
         "lbl_temp": "Ø Temp. (°C)",
+        "data_status": "🕒 **Datenzeitraum:** `{start}` → `{end}` (UTC) · Tägliches Update via GitHub Actions *(5 Tage Open-Meteo-Archiv-Lag)*",
     },
     "FR": {
         "title": "⚡ Analyse Énergie & Météo UE",
@@ -180,5 +184,6 @@ TEXT = {
         "lbl_solar_mw": "Production Solaire (MW)",
         "lbl_role": "Rôle du Hub",
         "lbl_temp": "Temp. Moy. (°C)",
+        "data_status": "🕒 **Période couverte :** `{start}` → `{end}` (UTC) · Mise à jour quotidienne via GitHub Actions *(délai de 5 jours Open-Meteo)*",
     },
 }
