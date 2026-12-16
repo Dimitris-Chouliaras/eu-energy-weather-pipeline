@@ -1,9 +1,8 @@
 name: Daily EU Energy & Weather Pipeline
-
+# Τρέχει κάθε μέρα στις 06:00 UTC (08:00 ώρα Ελλάδας χειμώνα / 09:00 καλοκαίρι)
 on:
   schedule:
-    # Τρέχει κάθε μέρα στις 06:00 UTC (08:00 ώρα Ελλάδας χειμώνα / 09:00 καλοκαίρι)
-     - cron: "5 11 * * *"
+    - cron: "23 6 * * *"
   workflow_dispatch:
     # Επιτρέπει χειροκίνητη εκτέλεση από το tab Actions του GitHub (π.χ. για τεστ ή backfill)
     inputs:
