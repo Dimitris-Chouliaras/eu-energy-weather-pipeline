@@ -4,6 +4,7 @@ from pathlib import Path # Σύγχρονος τρόπος της Python για 
 import requests # Για να κάνουμε κλήσεις HTTP (GET, POST, PUT, DELETE) σε APIs
 from datetime import datetime, timezone # Για να μετατρέπουμε timestamps σε datetime αντικείμενα και να τα κάνουμε timezone-aware (UTC)
 from db import get_connection # O «μεταφραστής» Python ↔ PostgreSQL - Εισάγουμε τη λειτουργία get_connection από το αρχείο db.py για να συνδεθούμε με τη βάση PostgreSQL
+from http_client import SESSION, DEFAULT_TIMEOUT
 
 # Στάδιο 1: Εδώ χτυπάμε το API και αποθηκεύουμε αυτούσια την απάντηση στον δίσκο πριν κάνουμε οτιδήποτε άλλο
 def fetch_and_save_raw(country, bzn, start_date, end_date):
@@ -13,7 +14,7 @@ def fetch_and_save_raw(country, bzn, start_date, end_date):
         "start": start_date,
         "end": end_date,
     }
-    response = requests.get(url, params=params, timeout=20) # Τα κολλάει μόνη της στο URL και βάζει όριο αναμονής 20 δευτερόλεπτα για να μην «κολλήσει» επ' άπειρον το script αν πέσει το API
+    response = SESSION.get(url, params=params, timeout=DEFAULT_TIMEOUT) # Τα κολλάει μόνη της στο URL και βάζει όριο αναμονής 20 δευτερόλεπτα για να μην «κολλήσει» επ' άπειρον το script αν πέσει το API
     response.raise_for_status() # Αν η απάντηση δεν είναι 200 OK, θα σηκώσει εξαίρεση και θα σταματήσει το script αντί να αποθηκεύσει ένα χαλασμένο JSON. Αν είναι 200 OK, συνεχίζει κανονικά.
 
     data = response.json() # 2. Μετατροπή της απάντησης σε Python dictionary

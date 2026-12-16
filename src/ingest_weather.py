@@ -4,6 +4,7 @@ import requests
 from datetime import datetime, timezone
 from db import get_connection
 import time
+from http_client import SESSION, DEFAULT_TIMEOUT
 
 def fetch_and_save_raw(country, location, latitude, longitude, start_date, end_date):
     # 1. Κλήση στο API με τις μεταβλητές country, start_date, end_date
@@ -17,7 +18,7 @@ def fetch_and_save_raw(country, location, latitude, longitude, start_date, end_d
         "timezone": "GMT",
         "wind_speed_unit": "ms",
     }
-    response = requests.get(url, params=params, timeout=20)
+    response = SESSION.get(url, params=params, timeout=DEFAULT_TIMEOUT)
     response.raise_for_status()
 
     # 2. Μετατροπή της απάντησης σε Python dictionary

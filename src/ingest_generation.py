@@ -4,6 +4,7 @@ import requests
 from datetime import datetime, timezone
 import time
 from db import get_connection
+from http_client import SESSION, DEFAULT_TIMEOUT
 
 # Στάδιο 1: Εδώ χτυπάμε το API και αποθηκεύουμε αυτούσια την απάντηση στον δίσκο πριν κάνουμε οτιδήποτε άλλο
 def fetch_and_save_raw(country, start_date, end_date):
@@ -14,7 +15,7 @@ def fetch_and_save_raw(country, start_date, end_date):
         "start": start_date,
         "end": end_date,
     }
-    response = requests.get(url, params=params, timeout=20)
+    response = SESSION.get(url, params=params, timeout=DEFAULT_TIMEOUT)
     response.raise_for_status()
 
     # 2. Μετατροπή της απάντησης σε Python dictionary
