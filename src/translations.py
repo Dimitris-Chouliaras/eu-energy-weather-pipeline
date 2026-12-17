@@ -52,7 +52,7 @@ TEXT = {
         "help_ren_share": "Average hourly share of Renewables (Solar, Wind, Hydro) in total electricity generation.",
         "help_clean_share": "Average hourly share of low-carbon generation (Renewables + Nuclear). Highlights France's nuclear-heavy grid.",
         "help_avg_temp": "Average hourly temperature at the major urban demand hubs only (Athens for GR, Frankfurt for DE, Paris for FR).",
-        "guide_title": "ℹ️ How to read this Dashboard (KPIs, Tabs & UTC Guide)",
+        "guide_title": "How to read this Dashboard (KPIs, Tabs & UTC Guide)",
         "guide_body": """
 This dashboard explores **how weather and the electricity generation mix (solar, wind, nuclear, gas) drive wholesale electricity prices** across Greece (GR), Germany (DE), and France (FR).
 
@@ -125,7 +125,7 @@ All data is aligned in **UTC** to avoid daylight-saving gaps across countries:
         "help_ren_share": "Μέσο ωριαίο ποσοστό Ανανεώσιμων Πηγών (Ήλιος, Άνεμος, Υδροηλεκτρικά) στη συνολική παραγωγή.",
         "help_clean_share": "Μέσο ωριαίο ποσοστό καθαρής ενέργειας χαμηλών εκπομπών (ΑΠΕ + Πυρηνικά). Αναδεικνύει τον ρόλο των πυρηνικών στη Γαλλία.",
         "help_avg_temp": "Μέση ωριαία θερμοκρασία αποκλειστικά στα μεγάλα αστικά κέντρα ζήτησης (Αθήνα για GR, Φρανκφούρτη για DE, Παρίσι για FR).",
-        "guide_title": "ℹ️ Οδηγός Dashboard (Τι δείχνουν τα KPIs, τα Tabs & η ώρα UTC)",
+        "guide_title": "Οδηγός Dashboard (Τι δείχνουν τα KPIs, τα Tabs & η ώρα UTC)",
         "guide_body": """
 Το dashboard εξετάζει **πώς ο καιρός και το ενεργειακό μείγμα (ήλιος, άνεμος, πυρηνικά, φυσικό αέριο) καθορίζουν τη χονδρική τιμή του ρεύματος** σε Ελλάδα (GR), Γερμανία (DE) και Γαλλία (FR).
 
@@ -198,7 +198,7 @@ All data is aligned in **UTC** to avoid daylight-saving gaps across countries:
         "help_ren_share": "Durchschnittlicher stündlicher Anteil der Erneuerbaren (Solar, Wind, Wasser) an der Gesamtstromerzeugung.",
         "help_clean_share": "Durchschnittlicher stündlicher Anteil kohlenstoffarmer Energie (Erneuerbare + Kernkraft).",
         "help_avg_temp": "Durchschnittliche Stunden-Temperatur ausschließlich an den städtischen Nachfrage-Hubs (Athen, Frankfurt, Paris).",
-        "guide_title": "ℹ️ Dashboard-Leitfaden (KPIs, Tabs & UTC-Zeitzone)",
+        "guide_title": "Dashboard-Leitfaden (KPIs, Tabs & UTC-Zeitzone)",
         "guide_body": """
 Dieses Dashboard zeigt, **wie Wetter und Energiemix (Solar, Wind, Kernkraft, Gas) die Großhandelsstrompreise** in Griechenland (GR), Deutschland (DE) und Frankreich (FR) beeinflussen.
 
@@ -270,7 +270,7 @@ Dieses Dashboard zeigt, **wie Wetter und Energiemix (Solar, Wind, Kernkraft, Gas
         "help_ren_share": "Part horaire moyenne des énergies renouvelables (Solaire, Éolien, Hydraulique) dans la production totale.",
         "help_clean_share": "Part horaire moyenne d'énergie bas-carbone (Renouvelables + Nucléaire).",
         "help_avg_temp": "Température horaire moyenne mesurée uniquement aux pôles de demande urbains (Athènes, Francfort, Paris).",
-        "guide_title": "ℹ️ Guide du tableau de bord (KPIs, Onglets & UTC)",
+        "guide_title": "Guide du tableau de bord (KPIs, Onglets & UTC)",
         "guide_body": """
 Ce tableau de bord analyse **comment la météo et le mix électrique (solaire, éolien, nucléaire, gaz) influencent les prix de gros de l'électricité** en Grèce (GR), Allemagne (DE) et France (FR).
 

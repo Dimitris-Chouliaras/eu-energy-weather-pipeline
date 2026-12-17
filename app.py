@@ -11,7 +11,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="EU Energy & Weather Analytics",
-    page_icon="⚡",
     layout="wide",
 )
 
@@ -112,7 +111,7 @@ def load_weather_hubs() -> pd.DataFrame:
 
 
 # --- Sidebar: Γλώσσα & Φίλτρα ---
-lang = st.sidebar.radio("🌐 Language", ["EN", "EL", "DE", "FR"], horizontal=True)
+lang = st.sidebar.radio("Language", ["EN", "EL", "DE", "FR"], horizontal=True)
 t = TEXT[lang]
 
 st.title(t["title"])
