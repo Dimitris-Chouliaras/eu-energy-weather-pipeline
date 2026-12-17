@@ -134,7 +134,7 @@ date_range = st.sidebar.date_input(t["date_range"], value=(min_date, max_date), 
 
 
 st.caption(t["data_status"].format(start=min_date, end=max_date)) # Useful hint about data coverage and update frequency
-
+st.caption(t["utc_hint"])
 
 res_idx = st.sidebar.radio(t["resolution"], [0, 1], format_func=lambda i: t["res_options"][i], horizontal=True)
 is_daily = (res_idx == 0)
@@ -193,34 +193,71 @@ else:
     ts_df = filtered.rename(columns={"hour_utc": "time_axis"})
 
 # --- 5 KPIs ---
+def fmt_breakdown(series: pd.Series, fmt: str) -> str:
+    return " · ".join(f"{c}: {fmt.format(v)}" for c, v in series.items() if pd.notna(v))
+
 c1, c2, c3, c4, c5 = st.columns(5)
+
 avg_price = filtered["avg_price_eur_mwh"].mean()
 neg_hours = int(filtered["is_negative_price"].fillna(False).sum())
 avg_ren = filtered["renewable_share_pct"].mean()
 avg_clean = filtered["clean_energy_share_pct"].mean()
 avg_temp = filtered["demand_temp_c"].mean()
 
-c1.metric(t["kpi_avg_price"], f"{avg_price:.2f} €/MWh" if pd.notna(avg_price) else "N/A")
-c2.metric(t["kpi_neg_hours"], f"{neg_hours}")
-c3.metric(t["kpi_ren_share"], f"{avg_ren:.1f}%" if pd.notna(avg_ren) else "N/A")
-c4.metric(t["kpi_clean_share"], f"{avg_clean:.1f}%" if pd.notna(avg_clean) else "N/A")
-c5.metric(t["kpi_avg_temp"], f"{avg_temp:.1f} °C" if pd.notna(avg_temp) else "N/A")
+show_breakdown = len(selected_countries) > 1
+by_c = filtered.groupby("country")
 
-# --- 1-Γραμμή Auto-Insight ---
-price_by_c = filtered.groupby("country")["avg_price_eur_mwh"].mean().dropna()
-ren_by_c = filtered.groupby("country")["renewable_share_pct"].mean().dropna()
-price_by_h = filtered.groupby("hour_of_day_utc")["avg_price_eur_mwh"].mean().dropna()
-
-if not price_by_c.empty and not ren_by_c.empty and not price_by_h.empty:
-    st.info(
-        t["insight"].format(
-            cheap_c=price_by_c.idxmin(),
-            cheap_v=price_by_c.min(),
-            ren_c=ren_by_c.idxmax(),
-            ren_v=ren_by_c.max(),
-            peak_h=int(price_by_h.idxmax()),
-        )
+with c1:
+    st.metric(
+        t["kpi_avg_price"],
+        f"{avg_price:.2f} €/MWh" if pd.notna(avg_price) else "N/A",
+        help=t["help_avg_price"],
     )
+    if show_breakdown:
+        st.caption(fmt_breakdown(by_c["avg_price_eur_mwh"].mean(), "{:.1f}€"))
+
+with c2:
+    st.metric(
+        t["kpi_neg_hours"],
+        f"{neg_hours}",
+        help=t["help_neg_hours"],
+    )
+    if show_breakdown:
+        neg_by_c = by_c["is_negative_price"].apply(lambda s: int(s.fillna(False).sum()))
+        st.caption(fmt_breakdown(neg_by_c, "{:d}h"))
+
+with c3:
+    st.metric(
+        t["kpi_ren_share"],
+        f"{avg_ren:.1f}%" if pd.notna(avg_ren) else "N/A",
+        help=t["help_ren_share"],
+    )
+    if show_breakdown:
+        st.caption(fmt_breakdown(by_c["renewable_share_pct"].mean(), "{:.0f}%"))
+
+with c4:
+    st.metric(
+        t["kpi_clean_share"],
+        f"{avg_clean:.1f}%" if pd.notna(avg_clean) else "N/A",
+        help=t["help_clean_share"],
+    )
+    if show_breakdown:
+        st.caption(fmt_breakdown(by_c["clean_energy_share_pct"].mean(), "{:.0f}%"))
+
+with c5:
+    st.metric(
+        t["kpi_avg_temp"],
+        f"{avg_temp:.1f} °C" if pd.notna(avg_temp) else "N/A",
+        help=t["help_avg_temp"],
+    )
+    if show_breakdown:
+        st.caption(fmt_breakdown(by_c["demand_temp_c"].mean(), "{:.1f}°"))
+
+
+with st.expander(t["guide_title"], expanded=False):
+    st.markdown(t["guide_body"])
+
+
 
 # --- 4 Tabs (1 καθαρό γράφημα τη φορά) ---
 tab1, tab2, tab3, tab4 = st.tabs(t["tabs"])

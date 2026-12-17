@@ -46,7 +46,33 @@ TEXT = {
         "lbl_role": "Hub Role",
         "lbl_temp": "Avg Temp (°C)",
         "data_status": "🕒 **Data Coverage:** `{start}` → `{end}` (UTC) · Updated daily via GitHub Actions *(5-day Open-Meteo archive lag)*",
+        "utc_hint": "🕒 All timestamps are in **UTC** (Winter: GR = UTC+2, DE/FR = UTC+1 | Summer: GR = UTC+3, DE/FR = UTC+2).",
+        "help_avg_price": "Simple average of hourly day-ahead wholesale electricity prices (€/MWh) across the selected countries and period.",
+        "help_neg_hours": "Total count of country-hours with prices below 0 €/MWh (occurs during renewable oversupply when the grid pays to absorb excess power).",
+        "help_ren_share": "Average hourly share of Renewables (Solar, Wind, Hydro) in total electricity generation.",
+        "help_clean_share": "Average hourly share of low-carbon generation (Renewables + Nuclear). Highlights France's nuclear-heavy grid.",
+        "help_avg_temp": "Average hourly temperature at the major urban demand hubs only (Athens for GR, Frankfurt for DE, Paris for FR).",
+        "guide_title": "ℹ️ How to read this Dashboard (KPIs, Tabs & UTC Guide)",
+        "guide_body": """
+This dashboard explores **how weather and the electricity generation mix (solar, wind, nuclear, gas) drive wholesale electricity prices** across Greece (GR), Germany (DE), and France (FR).
 
+**📊 The 5 KPIs**
+* **Avg Price (€/MWh):** Wholesale market average for your selected filters. When multiple countries are selected, the breakdown below shows each country's individual average.
+* **Negative Price Hours:** Total country-hours where prices dropped below 0 € due to surplus wind/solar generation.
+* **Renewable vs Clean Energy Share:** Renewables cover Solar, Wind, and Hydro. *Clean Energy* adds **Nuclear**, showing why France maintains very low emissions even on calm, cloudy days.
+* **Avg Temperature:** Measured strictly at the urban **demand hubs** (Athens, Frankfurt, Paris), where heating/cooling demand is concentrated.
+
+**🗂️ The 4 Tabs**
+1. **Prices:** Compare price trends over time, inspect the typical 24-hour curve (midday solar dip vs. evening peak), and check volatility via boxplots.
+2. **Energy Mix:** Track daily renewable swings, compare each country's 100% generation identity, inspect how fossil gas fills solar/wind gaps, and check cross-border imports/exports (`0` line separates net importers vs. exporters).
+3. **Weather & Impact:** Each dot is 1 hour. Verify how 100m wind speed drives wind MW, how radiation drives solar MW, and observe the **Merit Order Effect** (higher renewable share → lower electricity prices).
+4. **Weather Hubs Map:** Shows the 9 targeted monitoring points (3 per country: *Demand*, *Solar*, and *Wind* hubs) and their average weather conditions.
+
+**🕒 Timezone (UTC)**
+All data is aligned in **UTC** to avoid daylight-saving gaps across countries:
+* **Greece (GR):** `UTC + 2` (winter) / `UTC + 3` (summer) — e.g., `16:00 UTC` = `18:00` local in December.
+* **Germany (DE) & France (FR):** `UTC + 1` (winter) / `UTC + 2` (summer) — e.g., `16:00 UTC` = `17:00` local in December.
+""",
     },
     "EL": {
         "title": "⚡ Ανάλυση Ενέργειας & Καιρού ΕΕ",
@@ -93,6 +119,33 @@ TEXT = {
         "lbl_role": "Ρόλος Hub",
         "lbl_temp": "Μέση Θερμ. (°C)",
         "data_status": "🕒 **Εύρος Δεδομένων:** `{start}` → `{end}` (UTC) · Αυτόματη ενημέρωση κάθε μέρα μέσω GitHub Actions *(5 μέρες lag του Open-Meteo)*",
+        "utc_hint": "🕒 Όλες οι ώρες είναι σε **UTC** (Χειμώνας: GR = UTC+2, DE/FR = UTC+1 | Καλοκαίρι: GR = UTC+3, DE/FR = UTC+2).",
+        "help_avg_price": "Απλός μέσος όρος της ωριαίας χονδρικής τιμής ρεύματος (€/MWh) για τις επιλεγμένες χώρες και ημερομηνίες.",
+        "help_neg_hours": "Συνολικές «χωρο-ώρες» με τιμή κάτω από 0 €/MWh (συμβαίνει όταν υπάρχει υπερπροσφορά από ΑΠΕ και το δίκτυο πληρώνει για απορρόφηση).",
+        "help_ren_share": "Μέσο ωριαίο ποσοστό Ανανεώσιμων Πηγών (Ήλιος, Άνεμος, Υδροηλεκτρικά) στη συνολική παραγωγή.",
+        "help_clean_share": "Μέσο ωριαίο ποσοστό καθαρής ενέργειας χαμηλών εκπομπών (ΑΠΕ + Πυρηνικά). Αναδεικνύει τον ρόλο των πυρηνικών στη Γαλλία.",
+        "help_avg_temp": "Μέση ωριαία θερμοκρασία αποκλειστικά στα μεγάλα αστικά κέντρα ζήτησης (Αθήνα για GR, Φρανκφούρτη για DE, Παρίσι για FR).",
+        "guide_title": "ℹ️ Οδηγός Dashboard (Τι δείχνουν τα KPIs, τα Tabs & η ώρα UTC)",
+        "guide_body": """
+Το dashboard εξετάζει **πώς ο καιρός και το ενεργειακό μείγμα (ήλιος, άνεμος, πυρηνικά, φυσικό αέριο) καθορίζουν τη χονδρική τιμή του ρεύματος** σε Ελλάδα (GR), Γερμανία (DE) και Γαλλία (FR).
+
+**📊 Τα 5 KPIs**
+* **Μέση Τιμή (€/MWh):** Ο μέσος όρος της χονδρικής τιμής για τα επιλεγμένα φίλτρα. Όταν επιλέγεις πάνω από 1 χώρα, από κάτω φαίνεται η ανάλυση ανά χώρα.
+* **Ώρες Αρνητικής Τιμής:** Συνολικές ώρες (ανά χώρα) όπου η τιμή έπεσε κάτω από 0€ λόγω υπερπροσφοράς από ήλιο/άνεμο.
+* **Ποσοστό ΑΠΕ vs Καθαρής Ενέργειας:** Οι ΑΠΕ περιλαμβάνουν Ήλιο, Άνεμο και Νερό. Η *Καθαρή Ενέργεια* προσθέτει τα **Πυρηνικά**, εξηγώντας γιατί η Γαλλία έχει πολύ χαμηλές εκπομπές CO₂.
+* **Μέση Θερμοκρασία:** Υπολογίζεται μόνο από τα αστικά **demand hubs** (Αθήνα, Φρανκφούρτη, Παρίσι), όπου συγκεντρώνεται η ζήτηση για θέρμανση και ψύξη.
+
+**🗂️ Τα 4 Tabs**
+1. **Τιμές:** Εξέλιξη τιμών στον χρόνο, τυπικό 24ωρο προφίλ (μεσημεριανή πτώση από φωτοβολταϊκά vs απογευματινή κορυφή) και μεταβλητότητα (boxplot).
+2. **Ενεργειακό Μείγμα:** Πορεία των ΑΠΕ, «ταυτότητα» παραγωγής 100% ανά χώρα, πώς το φυσικό αέριο καλύπτει τα κενά των ΑΠΕ, και καθαρές εισαγωγές/εξαγωγές (η γραμμή `0` χωρίζει εισαγωγείς από εξαγωγείς).
+3. **Καιρός & Επίδραση:** Κάθε τελεία είναι 1 ώρα. Δείχνει πώς ο άνεμος στα 100μ και η ηλιακή ακτινοβολία μεταφράζονται σε MW, καθώς και το **Merit Order Effect** (περισσότερες ΑΠΕ → χαμηλότερη τιμή).
+4. **Χάρτης Weather Hubs:** Παρουσιάζει τα 9 στοχευμένα σημεία μέτρησης (3 ανά χώρα: *Ζήτηση*, *Ήλιος*, *Άνεμος*) και τις μέσες καιρικές τους συνθήκες.
+
+**🕒 Ώρα UTC**
+Όλα τα δεδομένα είναι σε **UTC** για σωστή ευθυγράμμιση μεταξύ των χωρών χωρίς αλλαγές ώρας:
+* **Ελλάδα (GR):** `UTC + 2` (χειμώνας) / `UTC + 3` (καλοκαίρι) — π.χ. `16:00 UTC` = `18:00` Ελλάδας τον Δεκέμβριο.
+* **Γερμανία (DE) & Γαλλία (FR):** `UTC + 1` (χειμώνας) / `UTC + 2` (καλοκαίρι) — π.χ. `16:00 UTC` = `17:00` τοπική τον Δεκέμβριο.
+""",
     },
     "DE": {
         "title": "⚡ EU Energie- & Wetteranalyse",
@@ -139,6 +192,32 @@ TEXT = {
         "lbl_role": "Hub-Rolle",
         "lbl_temp": "Ø Temp. (°C)",
         "data_status": "🕒 **Datenzeitraum:** `{start}` → `{end}` (UTC) · Tägliches Update via GitHub Actions *(5 Tage Open-Meteo-Archiv-Lag)*",
+        "utc_hint": "🕒 Alle Zeitangaben sind in **UTC** (Winter: DE/FR = UTC+1, GR = UTC+2 | Sommer: DE/FR = UTC+2, GR = UTC+3).",
+        "help_avg_price": "Einfacher Durchschnitt der stündlichen Großhandelsstrompreise (€/MWh) für die gewählten Länder und den Zeitraum.",
+        "help_neg_hours": "Gesamtzahl der Länderstunden mit Preisen unter 0 €/MWh (tritt bei starkem Überangebot an Erneuerbaren auf).",
+        "help_ren_share": "Durchschnittlicher stündlicher Anteil der Erneuerbaren (Solar, Wind, Wasser) an der Gesamtstromerzeugung.",
+        "help_clean_share": "Durchschnittlicher stündlicher Anteil kohlenstoffarmer Energie (Erneuerbare + Kernkraft).",
+        "help_avg_temp": "Durchschnittliche Stunden-Temperatur ausschließlich an den städtischen Nachfrage-Hubs (Athen, Frankfurt, Paris).",
+        "guide_title": "ℹ️ Dashboard-Leitfaden (KPIs, Tabs & UTC-Zeitzone)",
+        "guide_body": """
+Dieses Dashboard zeigt, **wie Wetter und Energiemix (Solar, Wind, Kernkraft, Gas) die Großhandelsstrompreise** in Griechenland (GR), Deutschland (DE) und Frankreich (FR) beeinflussen.
+
+**📊 Die 5 KPIs**
+* **Durchschnittspreis (€/MWh):** Großhandelsdurchschnitt für die gewählten Filter (mit Länderaufschlüsselung bei Mehrfachauswahl).
+* **Stunden mit Negativpreisen:** Summe der Länderstunden unter 0 € bei starkem Überangebot aus Wind/Solar.
+* **Erneuerbare vs. Saubere Energie:** Erneuerbare umfassen Solar, Wind und Wasser; *Saubere Energie* schließt zusätzlich **Kernkraft** ein.
+* **Durchschnittstemperatur:** Gemessen an den städtischen **Nachfrage-Hubs** (Athen, Frankfurt, Paris).
+
+**🗂️ Die 4 Tabs**
+1. **Preise:** Zeitverlauf, typisches 24h-Profil (Mittagstief durch Solar vs. Abendspitze) und Preisvolatilität (Boxplot).
+2. **Energiemix:** Verlauf der Erneuerbaren, 100%-Erzeugungsmix pro Land, Ausgleich durch Erdgas sowie grenzüberschreitender Stromhandel (`0`-Linie).
+3. **Wetter & Einfluss:** Jeder Punkt ist 1 Stunde – Zusammenhang von Wind (100m), Strahlung und dem **Merit-Order-Effekt** (mehr Erneuerbare → niedrigere Preise).
+4. **Wetter-Hubs Karte:** Die 9 gezielten Messpunkte (je 3 pro Land für *Nachfrage*, *Solar* und *Wind*).
+
+**🕒 Zeitzone (UTC)**
+* **DE & FR:** `UTC + 1` (Winter) / `UTC + 2` (Sommer) — z. B. `16:00 UTC` = `17:00` MEZ.
+* **GR:** `UTC + 2` (Winter) / `UTC + 3` (Sommer) — z. B. `16:00 UTC` = `18:00` OEZ.
+""",
     },
     "FR": {
         "title": "⚡ Analyse Énergie & Météo UE",
@@ -185,5 +264,32 @@ TEXT = {
         "lbl_role": "Rôle du Hub",
         "lbl_temp": "Temp. Moy. (°C)",
         "data_status": "🕒 **Période couverte :** `{start}` → `{end}` (UTC) · Mise à jour quotidienne via GitHub Actions *(délai de 5 jours Open-Meteo)*",
+        "utc_hint": "🕒 Toutes les heures sont en **UTC** (Hiver : FR/DE = UTC+1, GR = UTC+2 | Été : FR/DE = UTC+2, GR = UTC+3).",
+        "help_avg_price": "Moyenne simple des prix horaires de gros de l'électricité (€/MWh) pour les pays et la période sélectionnés.",
+        "help_neg_hours": "Nombre total d'heures-pays avec un prix inférieur à 0 €/MWh (surproduction renouvelable).",
+        "help_ren_share": "Part horaire moyenne des énergies renouvelables (Solaire, Éolien, Hydraulique) dans la production totale.",
+        "help_clean_share": "Part horaire moyenne d'énergie bas-carbone (Renouvelables + Nucléaire).",
+        "help_avg_temp": "Température horaire moyenne mesurée uniquement aux pôles de demande urbains (Athènes, Francfort, Paris).",
+        "guide_title": "ℹ️ Guide du tableau de bord (KPIs, Onglets & UTC)",
+        "guide_body": """
+Ce tableau de bord analyse **comment la météo et le mix électrique (solaire, éolien, nucléaire, gaz) influencent les prix de gros de l'électricité** en Grèce (GR), Allemagne (DE) et France (FR).
+
+**📊 Les 5 KPIs**
+* **Prix moyen (€/MWh) :** Moyenne du marché de gros pour les filtres sélectionnés (avec détail par pays).
+* **Heures à prix négatif :** Total d'heures-pays sous 0 € lors des pics de production renouvelable.
+* **Renouvelables vs Énergie propre :** Les renouvelables couvrent Solaire, Éolien et Hydraulique ; *l'Énergie propre* ajoute le **Nucléaire**.
+* **Température moyenne :** Mesurée aux **pôles de demande** urbains (Athènes, Francfort, Paris).
+
+**🗂️ Les 4 Onglets**
+1. **Prix :** Évolution temporelle, profil horaire sur 24h (creux solaire à midi vs pic du soir) et volatilité (boxplot).
+2. **Mix énergétique :** Part des renouvelables, mix à 100 % par pays, rôle d'appoint du gaz et échanges transfrontaliers (ligne `0`).
+3. **Météo & Impact :** Chaque point = 1 heure. Corrélation vent (100m)/rayonnement avec la production et **effet Merit Order** (plus de renouvelables → prix plus bas).
+4. **Carte des hubs météo :** Les 9 points de mesure ciblés (3 par pays : *Demande*, *Solaire*, *Éolien*).
+
+**🕒 Fuseau horaire (UTC)**
+* **FR & DE :** `UTC + 1` (hiver) / `UTC + 2` (été) — ex. `16:00 UTC` = `17:00` heure locale en décembre.
+* **GR :** `UTC + 2` (hiver) / `UTC + 3` (été) — ex. `16:00 UTC` = `18:00` heure locale en décembre.
+""",
+
     },
 }
