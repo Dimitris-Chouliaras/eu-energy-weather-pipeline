@@ -145,7 +145,17 @@ if not selected_countries:
     st.info(t["select_country_warn"])
     st.stop()
 
-start_d, end_d = date_range if isinstance(date_range, tuple) and len(date_range) == 2 else (date_range, date_range)
+if isinstance(date_range, (tuple, list)):
+    if len(date_range) == 2:
+        start_d, end_d = date_range
+    elif len(date_range) == 1:
+        start_d = end_d = date_range[0]
+    else:
+        start_d, end_d = min_date, max_date
+elif date_range is not None:
+    start_d = end_d = date_range
+else:
+    start_d, end_d = min_date, max_date
 
 mask = (
     df["country"].isin(selected_countries)
